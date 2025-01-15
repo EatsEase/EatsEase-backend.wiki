@@ -157,5 +157,150 @@ Request Body Example:
 ### DELETE /delete/{restaurant_name}
 Delete specific restaurant by restaurant name
 
+## User Route /user
+### POST [/login]
+Login and sign Json Web Token
+
+
+Request Body Example:
+```js
+{
+    "user_name": String,
+    "user_password": String
+}
+```
+Response Example:
+```js
+{
+    "user": "test",
+    "token": JsonWebToken
+}
+```
+### POST /signup
+Signup
+
+Requested body Example:
+```js
+{
+    "user_name": String,
+    "user_email": String,
+    "user_password": String
+}
+```
+
+### GET /logout
+Clear token
+
+## UserProfile /userProfile
+Headers -> authorization: JsonWebToken
+### GET /{username}
+Get User Profile by username
+Response Example:
+```js
+{
+    "user_name": "john_doe",
+    "food_preferences": ["Italian", "Thai", "Mexican"],
+    "distance_in_km_preference": 10,
+    "allergies": ["Peanuts", "Dairy"],
+    "liked_menu": ["Pasta Carbonara", "Pad Thai", "Tacos"],
+    "disliked_menu": ["Sushi", "Oysters"]
+}
+```
+### PUT /edit/{username}
+Edit user profile by username
+Requested body example:
+```js
+{
+    "user_name": "john_doe",
+    "food_preferences": ["Italian", "Thai", "Mexican"],
+    "distance_in_km_preference": 10,
+    "allergies": ["Peanuts", "Dairy"],
+    "liked_menu": ["Pasta Carbonara", "Pad Thai", "Tacos"],
+    "disliked_menu": ["Sushi", "Oysters"]
+}
+```
+### PUT /reactions/{username}
+Update liked/disliked menu on user profile by username
+Requested body example:
+```js
+{
+    "username": "test",
+    "liked_menu": ["Pasta Carbonara", "Pad Thai", "Tacos"],
+    "disliked_menu": ["Sushi", "Oysters"]
+}
+```
+
+## History /history
+### GET /{username}
+Get user history by username
+
+Response Example:
+```js
+{
+    "user_name": "john_doe",
+    "history_detail": [
+        {
+            "menu_name": "Spaghetti Carbonara",
+            "menu_price": 12.5,
+            "restaurant_name": "Italian Delight",
+            "date": "2025-01-01T12:00:00.000Z"
+        },
+        {
+            "menu_name": "Pad Thai",
+            "menu_price": 8.0,
+            "restaurant_name": "Noodle House",
+            "date": "2025-01-05T18:30:00.000Z"
+        }
+    ]
+}
+```
+### POST /create
+Create a new history entry
+
+Request Body Example:
+
+```js
+{
+    "user_name": "john_doe",
+    "history_detail": [
+        {
+            "menu_name": "Spaghetti Carbonara",
+            "menu_price": 12.5,
+            "restaurant_name": "Italian Delight",
+            "date": "2025-01-01T12:00:00.000Z"
+        }
+    ]
+}
+```
+
+### PUT /update/{username}
+Update user history by username
+
+Request Body Example:
+```js
+{
+    "user_name": "john_doe",
+    "history_detail": [
+        {
+            "menu_name": "Margherita Pizza",
+            "menu_price": 10.0,
+            "restaurant_name": "Italian Delight",
+            "date": "2025-01-10T14:00:00.000Z"
+        }
+    ]
+}
+```
+
+### GET /delete/{username}
+Clear history for a specific user by username
+
+Response Example:
+```js
+{
+    "message": "History for user 'john_doe' has been cleared successfully."
+}
+
+```
+
 
 

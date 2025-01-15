@@ -103,6 +103,7 @@ Get all restaurants
         "restaurant_menu": ["Pad Thai", "Tom Yum", "Mango Sticky Rice"]
     }
 ]
+```
 
 ### GET /{restaurant_name}
 Get specific restaurant by restaurant name

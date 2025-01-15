@@ -153,6 +153,8 @@ Request Body Example:
     "restaurant_menu": ["Ravioli", "Truffle Pizza", "Panna Cotta"]
 }
 ```
+### DELETE /delete/{restaurant_name}
+Delete specific restaurant by restaurant name
 
 
 

@@ -104,7 +104,55 @@ Get all restaurants
     }
 ]
 
+### GET /{restaurant_name}
+Get specific restaurant by restaurant name
+```js
+{ 
+    "restaurant_name": "Italian Delight",
+    "restaurant_rating": 4.5,
+    "restaurant_price_range": "$$",
+    "restaurant_location": "Rome, Italy",
+    "restaurant_latitude": 41.9028,
+    "restaurant_longtitude": 12.4964,
+    "restaurant_description": "A cozy place offering authentic Italian cuisine.",
+    "restaurant_image": "https://example.com/images/italian-delight.jpg",
+    "restaurant_menu": ["Pasta Carbonara", "Margherita Pizza", "Tiramisu"]
+}
+```
+### POST /create
+Create a new restaurant
 
+Request Body Example:
+```js
+{ 
+    "restaurant_name": "Italian Delight",
+    "restaurant_rating": 4.5,
+    "restaurant_price_range": "$$",
+    "restaurant_location": "Rome, Italy",
+    "restaurant_latitude": 41.9028,
+    "restaurant_longtitude": 12.4964,
+    "restaurant_description": "A cozy place offering authentic Italian cuisine.",
+    "restaurant_image": "https://example.com/images/italian-delight.jpg",
+    "restaurant_menu": ["Pasta Carbonara", "Margherita Pizza", "Tiramisu"]
+}
+```
+### PUT /edit/{restaurant_name}
+Edit specific restaurant by restaurant name
+
+Request Body Example:
+```js
+{ 
+    "restaurant_name": "Italian Bliss",
+    "restaurant_rating": 4.8,
+    "restaurant_price_range": "$$$",
+    "restaurant_location": "Rome, Italy",
+    "restaurant_latitude": 41.9028,
+    "restaurant_longtitude": 12.4964,
+    "restaurant_description": "A luxurious place offering gourmet Italian dishes.",
+    "restaurant_image": "https://example.com/images/italian-bliss.jpg",
+    "restaurant_menu": ["Ravioli", "Truffle Pizza", "Panna Cotta"]
+}
+```
 
 
 

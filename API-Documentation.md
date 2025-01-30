@@ -1,6 +1,28 @@
 # Routes [/api]
 ## Menu Route [/menu]
 Headers -> authorization: JsonWebToken
+### GET /all
+Get All menu
+```js
+[
+    {
+        "menu_name": "พิซซ่ามาร์เกอริต้า",
+        "menu_price": 250.00,
+        "menu_category": ["อาหารอิตาลี", "อาหารอบ"]
+    },
+    {
+        "menu_name": "ราเม็งซุปมิโสะ",
+        "menu_price": 180.00,
+        "menu_category": ["อาหารญี่ปุ่น", "อาหารเส้น"]
+    },
+    {
+        "menu_name": "ข้าวผัดกะเพราไก่ไข่ดาว",
+        "menu_price": 75.00,
+        "menu_category": ["อาหารไทย", "ข้าว"]
+    },
+    ...
+]
+```
 ### GET /{menu_name}
 Get specific menu by menu_name
 ```js
